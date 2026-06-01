@@ -24,3 +24,273 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.rain {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(transparent,
+      rgba(255, 255, 255, 0.2));
+  background-size: 2px 20px;
+  animation: rain 0.3s linear infinite;
+}
+
+@keyframes rain {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 20px;
+  }
+}
+
+/* ☁️ CLOUDS */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  filter: blur(40px);
+}
+
+.cloud1 {
+  width: 300px;
+  height: 100px;
+  top: 20%;
+  left: -300px;
+  animation: moveClouds 60s linear infinite;
+}
+
+.cloud2 {
+  width: 400px;
+  height: 120px;
+  top: 40%;
+  left: -400px;
+  animation: moveClouds 90s linear infinite;
+}
+
+.cloud3 {
+  width: 250px;
+  height: 90px;
+  top: 60%;
+  left: -250px;
+  animation: moveClouds 75s linear infinite;
+}
+
+@keyframes moveClouds {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(200vw);
+  }
+}
+
+/* 🌧️ RAIN */
+.rain {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(transparent,
+      rgba(255, 255, 255, 0.2));
+  background-size: 2px 20px;
+  animation: rain 0.3s linear infinite;
+}
+
+@keyframes rain {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 20px;
+  }
+}
+
+/* ⚡ LIGHTNING */
+.lightning {
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  animation: lightningFlash 5s infinite;
+}
+
+@keyframes lightningFlash {
+
+  0%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+
+  96% {
+    opacity: 0.8;
+  }
+
+  97% {
+    opacity: 0;
+  }
+
+  98% {
+    opacity: 0.6;
+  }
+
+  99% {
+    opacity: 0;
+  }
+}
+
+/* ☀️ SUN */
+.sun {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, #ffd93d, #ff9f1c);
+  border-radius: 50%;
+
+  /* 🔥 MAGIC GLOW */
+  box-shadow:
+    0 0 40px rgba(255, 217, 61, 0.6),
+    0 0 80px rgba(255, 159, 28, 0.4),
+    0 0 120px rgba(255, 140, 0, 0.3);
+
+  animation: pulseSun 6s ease-in-out infinite;
+}
+
+@keyframes pulseSun {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* 🌙 MOON */
+.moon {
+  position: absolute;
+  top: 60px;
+  right: 80px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, #fff, #ddd);
+  border-radius: 50%;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+}
+
+/* 🌙 moon cut effect */
+.moon::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 25px;
+  width: 100px;
+  height: 100px;
+  background: #0f172a;
+  border-radius: 50%;
+}
+
+.app {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.app>* {
+  position: relative;
+  z-index: 2;
+}
+
+.app.day {
+  background: linear-gradient(to top, #4facfe, #00f2fe);
+}
+
+.app.night {
+  background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+}
+
+.stars {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  background: black;
+}
+
+.stars::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  box-shadow:
+    20px 30px white,
+    100px 150px white,
+    200px 80px white,
+    300px 200px white,
+    400px 120px white,
+    600px 300px white,
+    800px 100px white;
+}
+
+@keyframes moveStars {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-2000px);
+  }
+}
+
+.twinkling {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.weather-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* 🔥 behind UI but above stars */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease;
+}
